@@ -1,58 +1,81 @@
-RoadRelay: help for the first person at a crash
-Road Safety Hackathon 2027 · Idea submission · Team: [team name, member names]
-1. Theme
-Emergency Care that Saves Crash Victims.
-2. Problem definition
-The first person at a crash is often a passer-by who may not know the exact location, what to tell the operator or what not to do to the injured. Delay and unclear information can cost time when it matters most. RoadRelay helps that person act and report clearly.
-3. Road users and place
-Two-wheeler riders, pedestrians and vehicle occupants injured on rural roads and highways, at any hour, especially where landmarks are few. The user of the app is the bystander. Our proposed first pilot area is one stretch of road in Nellore district.
-4. Proposed solution
-A web page opened from a link or a roadside QR sticker, with nothing to install and no login. The bystander:
-• calls 112 or 108 with one tap;
-• shares the phone's GPS location and adds a landmark;
-• answers a few questions about the injured;
-• gets first-aid steps in Telugu or English;
-• sees nearby hospitals, with trauma-capable ones first in serious cases;
-• sends a short English report by SMS or a sharing app.
-5. Novelty
-Emergency apps already exist, including the government's 112 India app, which sends the user's location and details, and private ambulance apps such as CallAmbulance. RoadRelay does not replace them. Our difference is the combination built for a stranger at the scene:
-• opens in the browser at the moment of need;
-• treats "not sure" as serious when ordering hospitals;
-• joins first-aid steps, hospital choice and a ready-written report in one screen flow;
-• reloads without internet after one visit and can send the report by SMS;
-• tells the bystander about their legal protection.
-We have not done an exhaustive market survey.
-6. Road safety impact
-Target outcome: the injured reach suitable care sooner and are not harmed by wrong handling. This is a goal, not a result we have shown. In a pilot we would measure:
-Measure
-How
-Time to give a usable location and condition
-Mock drills, with and without RoadRelay
-Location error
-Compare the sent point with the true point
-Correct first-aid actions
-Observer checklist in drills
-Usability for first-time users
-Share who finish a report without help
-7. Evidence
-• Deaths per 100 accidents rose from 21.6 in 2005 to 36.3 in 2024, and rural areas had 70.8% of road deaths in 2024 (figures from the hackathon brief).
-• The PM RAHAT scheme (2026) links road-crash care to the 112 helpline so victims reach hospital within the golden hour.
-• Good Samaritans are protected under Section 134A of the Motor Vehicles Act.
-We have not yet done field interviews or observation.
-8. Feasibility
-Who deploys it: a District Road Safety Committee or district health office, with a college or NGO for awareness.
-Current stage: working proof of concept using fictional sample hospitals. It does not dispatch ambulances and has not been field tested.
-Rough pilot cost (our estimate, not quotations):
-Item
-Estimate
-Web hosting
-Free tier is enough for a pilot
-200 weatherproof QR stickers
-₹6,000
-Medical and Telugu review
-₹5,000
-Awareness sessions and drills
-₹10,000
-Total
-About ₹21,000
-Before real use it needs a verified hospital list, a doctor's review of the first-aid text and a privacy review. To scale, each district adds its hospital list and languages.
+# RoadRelay
+
+Help for the first person at a crash. A no-install web app.
+
+## 1. Theme and problem
+**Theme:** Emergency Care that Saves Crash Victims.
+The first person at a crash is often a passer-by who may not know the exact location, what to tell the
+operator or what not to do to the injured.
+**Road users protected:** injured two-wheeler riders, pedestrians and vehicle occupants, especially on rural roads and highways.
+
+## 2. Solution overview
+The bystander opens a link or QR code, calls 112/108, shares the location, answers five questions, follows
+first-aid steps in English or Telugu, sees trauma-capable hospitals first in serious cases, and sends a short report by SMS or share.
+
+## 3. How it works
+Plain HTML, CSS and JavaScript. No server logic, database or AI model.
+
+```text
+Phone GPS + landmark + answers
+    -> logic.js (fixed rules: advice steps, hospital ranking by trauma care and straight-line distance)
+    -> screen (text.js: English / Telugu)
+    -> report text -> SMS or share sheet (sent by the user)
+```
+
+| File | Purpose |
+|---|---|
+| index.html, style.css, app.js | Screen |
+| logic.js | Ranking, advice selection, report text |
+| text.js | English and Telugu text |
+| hospitals.json | Hospital list (SAMPLE, fictional) |
+| sw.js | Offline copy |
+| tests/ | Automated tests |
+
+## 4. Setup and run
+Needs Python 3 and a modern browser.
+
+```bash
+python -m http.server 8000
+```
+
+Open http://localhost:8000. No build step, account or API key. Press **Use demo location** if there is no GPS.
+
+Tests (Node 18 or newer):
+
+```bash
+node --test tests/*.test.js
+```
+
+On a phone: host the folder on any HTTPS static host, for example GitHub Pages (GPS and offline use need HTTPS).
+QR poster: `pip install "qrcode[pil]"`, then `python make_poster.py <your url>`.
+
+## 5. Data or components
+- `hospitals.json`: four fictional hospitals for the demo. For real use, replace with a list verified by the district
+  health office (`name`, `lat`, `lng`, `trauma`) and remove the sample warning in index.html and text.js.
+- No third-party code or datasets in the app. The optional poster script uses the `qrcode` Python library.
+- References: [St John Ambulance](https://www.sja.org.uk/first-aid-advice/traffic-collision/),
+  [Highway Code first aid](https://www.gov.uk/guidance/the-highway-code/annex-7-first-aid-on-the-road),
+  [Good Samaritan protection, MV Act s.134A](https://pib.gov.in/PressReleasePage.aspx?PRID=2211227).
+- Built with AI assistance (Claude).
+
+## 6. Results
+- 7 of 7 automated logic tests pass.
+- Scripted run in desktop Chromium at phone size: demo location, form, result, language switch, offline reload.
+
+Where it fails or is unknown:
+- Not tested on real phones, at a crash scene, at night, in rain or on rural roads. No accuracy or time-saved figure is claimed.
+- It does not dispatch an ambulance or send anything by itself.
+- Calls and SMS need mobile signal. Directions need internet.
+- GPS accuracy varies. Distance is straight-line; bed availability is unknown.
+- First-aid text and Telugu wording are not yet reviewed by a doctor or translator. Not medical advice.
+
+## 7. Demo and pitch links
+- Demo video: https://drive.google.com/file/d/1TMAHBfJ7o_V8SlbQvloZJLl-iVbTWdO6/view?usp=sharing
+
+
+## 8. Team
+| Member | Built |
+|---|---|
+| Shaik Althaf | [fill in] |
+| [Member 2] | [fill in] |
+| [Member 3] | [fill in] |
