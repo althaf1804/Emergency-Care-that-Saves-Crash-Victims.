@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>RoadRelay</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><strong>RoadRelay</strong><button id="lang" type="button">తెలుగు</button></header>
+<main>
+  <a class="btn call" href="tel:112" data-t="call112"></a>
+  <a class="btn call alt" href="tel:108" data-t="call108"></a>
+
+  <section><h2 data-t="where"></h2>
+    <p id="locStatus" role="status"></p>
+    <button id="retry" type="button" data-t="retry"></button>
+    <button id="demo" type="button" data-t="demo"></button>
+    <label><span data-t="landmark"></span><input id="landmark" autocomplete="off"></label>
+  </section>
+
+  <section><h2 data-t="what"></h2>
+    <form id="triage">
+      <label><span data-t="count"></span><select name="count"><option>1</option><option>2</option><option>3 or more</option></select></label>
+      <div id="questions"></div>
+      <button class="btn primary" type="submit" data-t="go"></button>
+    </form>
+  </section>
+
+  <div id="result" hidden>
+    <section><h2 data-t="doNow"></h2><ol id="advice"></ol></section>
+    <section><h2 data-t="hosp"></h2><p class="warn" data-t="sample"></p><ul id="hospitals"></ul></section>
+    <section><h2 data-t="send"></h2><pre id="report"></pre>
+      <label><span data-t="to"></span><input id="to" type="tel" inputmode="tel"></label>
+      <a id="sms" class="btn primary" data-t="sms"></a>
+      <button id="share" class="btn" type="button" data-t="share"></button>
+    </section>
+    <section><p data-t="samaritan"></p></section>
+  </div>
+</main>
+<script src="logic.js"></script><script src="text.js"></script><script src="app.js"></script>
+</body></html>

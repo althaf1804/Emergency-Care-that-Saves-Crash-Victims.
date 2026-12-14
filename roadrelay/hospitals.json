@@ -1,0 +1,6 @@
+[
+  {"name": "SAMPLE Trauma Centre A", "lat": 14.4700, "lng": 79.9900, "trauma": true},
+  {"name": "SAMPLE Clinic B", "lat": 14.4450, "lng": 79.9880, "trauma": false},
+  {"name": "SAMPLE Hospital C", "lat": 14.4200, "lng": 79.9600, "trauma": true},
+  {"name": "SAMPLE Health Centre D", "lat": 14.5000, "lng": 80.0300, "trauma": false}
+]
